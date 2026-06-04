@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AkilliYapiHesaplama.Views.MalzemeOzellestirmePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:AkilliYapiHesaplama.Models"
+    Title=""
+    BackgroundColor="#F7F4EF"
+    Shell.NavBarIsVisible="False"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0" VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout Padding="24,24,24,18" Spacing="18">
+
+                <!-- HEADER -->
+                <Grid ColumnDefinitions="40,*" VerticalOptions="Center">
+
+                    <Label Text="‹"
+                           FontSize="42"
+                           TextColor="#1B1A17"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Start">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnBackClicked" />
+                        </Label.GestureRecognizers>
+                    </Label>
+
+                    <Label Grid.Column="1"
+                           Text="Malzeme Özelleştirme"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="#1B1A17"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Margin="-40,0,0,0" />
+                </Grid>
+
+                <!-- STEP BAR -->
+                <Grid ColumnDefinitions="*,*,*,*,*,*,*"
+                      ColumnSpacing="4"
+                      Margin="0,2,0,4">
+
+                    <VerticalStackLayout Grid.Column="0" Spacing="5" HorizontalOptions="Center">
+                        <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#FF8303" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                            <Label Text="1" TextColor="White" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Border>
+                        <Label Text="Yapı" TextColor="#A35709" FontSize="9" HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="5" HorizontalOptions="Center">
+                        <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#FF8303" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                            <Label Text="2" TextColor="White" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Border>
+                        <Label Text="Bilgi" TextColor="#A35709" FontSize="9" HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="2" Spacing="5" HorizontalOptions="Center">
+                        <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#FF8303" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                            <Label Text="3" TextColor="White" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Border>
+                        <Label Text="Özellik" TextColor="#A35709" FontSize="8" HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="3" Spacing="5" HorizontalOptions="Center">
+                        <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#FF8303" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                            <Label Text="4" TextColor="White" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Border>
+                        <Label Text="Kalite" TextColor="#A35709" FontSize="9" HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="4" Spacing="5" HorizontalOptions="Center">
+                        <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#FF8303" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                            <Label Text="5" TextColor="White" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Border>
+                        <Label Text="Malzeme" TextColor="#FF8303" FontSize="8" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="5" Spacing="5" HorizontalOptions="Center">
+                        <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#F0E3CA" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                            <Label Text="6" TextColor="#A35709" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Border>
+                        <Label Text="Sonuç" TextColor="#A35709" FontSize="9" HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="6" Spacing="5" HorizontalOptions="Center">
+                        <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#F0E3CA" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                            <Label Text="7" TextColor="#A35709" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Border>
+                        <Label Text="Rapor" TextColor="#A35709" FontSize="9" HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+
+                </Grid>
+
+                <!-- HERO KART -->
+                <Border Padding="18"
+                        BackgroundColor="#FF8303"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 24">
+
+                    <Grid ColumnDefinitions="*,90" ColumnSpacing="10">
+                        <VerticalStackLayout Spacing="6" VerticalOptions="Center">
+                            <Label Text="5) Malzeme seçeneklerini belirleyin"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   TextColor="#F0E3CA"
+                                   LineBreakMode="WordWrap" />
+
+                            <Label Text="Seçtiğiniz kaliteye göre malzemeler otomatik gelir."
+                                   FontSize="13"
+                                   TextColor="#FFF1E4"
+                                   LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+
+                        <Image Grid.Column="1"
+                               Source="step5_tiles.png"
+                               WidthRequest="76"
+                               HeightRequest="76"
+                               VerticalOptions="Center"
+                               HorizontalOptions="End" />
+                    </Grid>
+                </Border>
+
+                <CollectionView ItemsSource="{Binding Materials}"
+                                SelectionMode="None">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:MaterialOption">
+
+                            <Border Margin="0,0,0,14"
+                                    Padding="15"
+                                    Stroke="#E8D8C0"
+                                    StrokeThickness="1.4"
+                                    BackgroundColor="White"
+                                    StrokeShape="RoundRectangle 22">
+
+                                <VerticalStackLayout Spacing="14">
+
+                                    <Grid ColumnDefinitions="54,*,35" ColumnSpacing="12">
+
+                                        <Border Grid.Column="0"
+                                                WidthRequest="46"
+                                                HeightRequest="46"
+                                                BackgroundColor="#FFF2E2"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 15">
+
+                                            <Image Source="{Binding Icon}"
+                                                   WidthRequest="34"
+                                                   HeightRequest="34"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center" />
+                                        </Border>
+
+                                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                            <Label Text="{Binding CategoryName}"
+                                                   FontSize="17"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#2A2A2A" />
+
+                                            <Label Text="{Binding SelectedMaterial}"
+                                                   FontSize="13"
+                                                   TextColor="#FF8303" />
+                                        </VerticalStackLayout>
+
+                                        <Label Grid.Column="2"
+                                               Text="{Binding ArrowIcon}"
+                                               FontSize="24"
+                                               FontAttributes="Bold"
+                                               TextColor="#FF8303"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center" />
+
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnCardTapped" />
+                                        </Grid.GestureRecognizers>
+                                    </Grid>
+
+                                    <VerticalStackLayout Spacing="10"
+                                                         IsVisible="{Binding IsExpanded}">
+
+                                        <Border Padding="14"
+                                                BackgroundColor="{Binding EconomicBackground}"
+                                                Stroke="{Binding EconomicStroke}"
+                                                StrokeThickness="{Binding EconomicStrokeThickness}"
+                                                StrokeShape="RoundRectangle 16">
+
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <VerticalStackLayout Spacing="5">
+                                                    <Label Text="Ekonomik"
+                                                           FontSize="13"
+                                                           FontAttributes="Bold"
+                                                           TextColor="#2E8B57" />
+
+                                                    <Label Text="{Binding EconomicName}"
+                                                           FontSize="15"
+                                                           TextColor="#222222" />
+                                                </VerticalStackLayout>
+
+                                                <Label Grid.Column="1"
+                                                       Text="✓"
+                                                       FontSize="25"
+                                                       FontAttributes="Bold"
+                                                       TextColor="{Binding EconomicCheckColor}"
+                                                       IsVisible="{Binding IsEconomicSelected}"
+                                                       VerticalOptions="Center" />
+                                            </Grid>
+
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnEconomicTapped" />
+                                            </Border.GestureRecognizers>
+                                        </Border>
+
+                                        <Border Padding="14"
+                                                BackgroundColor="{Binding StandardBackground}"
+                                                Stroke="{Binding StandardStroke}"
+                                                StrokeThickness="{Binding StandardStrokeThickness}"
+                                                StrokeShape="RoundRectangle 16">
+
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <VerticalStackLayout Spacing="5">
+                                                    <Label Text="Standart"
+                                                           FontSize="13"
+                                                           FontAttributes="Bold"
+                                                           TextColor="#FF8303" />
+
+                                                    <Label Text="{Binding StandardName}"
+                                                           FontSize="15"
+                                                           TextColor="#222222" />
+                                                </VerticalStackLayout>
+
+                                                <Label Grid.Column="1"
+                                                       Text="✓"
+                                                       FontSize="25"
+                                                       FontAttributes="Bold"
+                                                       TextColor="{Binding StandardCheckColor}"
+                                                       IsVisible="{Binding IsStandardSelected}"
+                                                       VerticalOptions="Center" />
+                                            </Grid>
+
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnStandardTapped" />
+                                            </Border.GestureRecognizers>
+                                        </Border>
+
+                                        <Border Padding="14"
+                                                BackgroundColor="{Binding PremiumBackground}"
+                                                Stroke="{Binding PremiumStroke}"
+                                                StrokeThickness="{Binding PremiumStrokeThickness}"
+                                                StrokeShape="RoundRectangle 16">
+
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <VerticalStackLayout Spacing="5">
+                                                    <Label Text="Premium"
+                                                           FontSize="13"
+                                                           FontAttributes="Bold"
+                                                           TextColor="#6C35D8" />
+
+                                                    <Label Text="{Binding PremiumName}"
+                                                           FontSize="15"
+                                                           TextColor="#222222" />
+                                                </VerticalStackLayout>
+
+                                                <Label Grid.Column="1"
+                                                       Text="✓"
+                                                       FontSize="25"
+                                                       FontAttributes="Bold"
+                                                       TextColor="{Binding PremiumCheckColor}"
+                                                       IsVisible="{Binding IsPremiumSelected}"
+                                                       VerticalOptions="Center" />
+                                            </Grid>
+
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnPremiumTapped" />
+                                            </Border.GestureRecognizers>
+                                        </Border>
+
+                                    </VerticalStackLayout>
+
+                                </VerticalStackLayout>
+                            </Border>
+
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ALT BUTONLAR -->
+        <Grid Grid.Row="1"
+              Padding="24,12,24,18"
+              BackgroundColor="#F7F4EF"
+              ColumnDefinitions="*,20,*">
+
+            <Button Grid.Column="0"
+                    Text="Geri"
+                    HeightRequest="56"
+                    CornerRadius="18"
+                    BackgroundColor="White"
+                    BorderColor="#FF8303"
+                    BorderWidth="1.5"
+                    TextColor="#FF8303"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    Clicked="OnBackClicked" />
+
+            <Button Grid.Column="2"
+                    Text="Devam Et"
+                    HeightRequest="56"
+                    CornerRadius="18"
+                    BackgroundColor="#FF8303"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    Clicked="OnContinueClicked" />
+        </Grid>
+
+    </Grid>
+</ContentPage>

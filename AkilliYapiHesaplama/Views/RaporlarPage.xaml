@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AkilliYapiHesaplama.Views.RaporlarPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F7F8FC"
+    Shell.NavBarIsVisible="False"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto,*" Padding="22,24,22,24">
+
+        <Grid ColumnDefinitions="44,*" Margin="0,0,0,18">
+            <Label Text="‹"
+                   FontSize="42"
+                   TextColor="#111827"
+                   VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackClicked" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Label Text="Kaydedilen Raporlar"
+                   Grid.Column="1"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="#111827"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   Margin="-44,0,0,0"/>
+        </Grid>
+
+        <CollectionView
+            Grid.Row="1"
+            x:Name="ReportsCollection"
+            SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center"
+                    Spacing="10">
+
+                    <Label Text="Henüz kayıtlı rapor yok"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#111827"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Label Text="Rapor sayfasından kaydettiğin analizler burada kart olarak görünecek."
+                           FontSize="14"
+                           TextColor="#6B7280"
+                           HorizontalTextAlignment="Center"
+                           WidthRequest="280"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="18"
+                            Margin="0,0,0,16"
+                            BackgroundColor="White"
+                            Stroke="#E5E7EB"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 26">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="ReportCard_Tapped"/>
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout Spacing="14">
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Text="{Binding BuildingType}"
+                                           FontSize="21"
+                                           FontAttributes="Bold"
+                                           TextColor="#111827"/>
+
+                                    <Label Text="{Binding CreatedAtText}"
+                                           FontSize="13"
+                                           TextColor="#6B7280"/>
+                                </VerticalStackLayout>
+
+                                <Border Grid.Column="1"
+                                        Padding="12,6"
+                                        BackgroundColor="#FFF3E8"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 18">
+
+                                    <Label Text="{Binding SelectedQuality}"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           TextColor="#FF7B1C"/>
+                                </Border>
+                            </Grid>
+
+                            <Border BackgroundColor="#FF7B1C"
+                                    Padding="16"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 22">
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Spacing="3">
+                                        <Label Text="Toplam Maliyet"
+                                               FontSize="13"
+                                               FontAttributes="Bold"
+                                               TextColor="#FFF0E6"/>
+
+                                        <Label Text="{Binding TotalCostText}"
+                                               FontSize="25"
+                                               FontAttributes="Bold"
+                                               TextColor="White"/>
+                                    </VerticalStackLayout>
+
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         HorizontalOptions="End"
+                                                         VerticalOptions="Center"
+                                                         Spacing="2">
+                                        <Label Text="Skor"
+                                               FontSize="12"
+                                               TextColor="#FFF0E6"
+                                               HorizontalTextAlignment="End"/>
+
+                                        <Label Text="{Binding DurabilityText}"
+                                               FontSize="18"
+                                               FontAttributes="Bold"
+                                               TextColor="White"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+
+                            <Grid ColumnDefinitions="*,*"
+                                  RowDefinitions="Auto,Auto"
+                                  ColumnSpacing="12"
+                                  RowSpacing="12">
+
+                                <Border BackgroundColor="#F3F4F6"
+                                        Padding="12"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 16">
+                                    <VerticalStackLayout Spacing="3">
+                                        <Label Text="Toplam Alan"
+                                               FontSize="12"
+                                               TextColor="#6B7280"/>
+                                        <Label Text="{Binding AreaText}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="#111827"/>
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <Border Grid.Column="1"
+                                        BackgroundColor="#F3F4F6"
+                                        Padding="12"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 16">
+                                    <VerticalStackLayout Spacing="3">
+                                        <Label Text="Kat Sayısı"
+                                               FontSize="12"
+                                               TextColor="#6B7280"/>
+                                        <Label Text="{Binding FloorCount}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="#111827"/>
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <Border Grid.Row="1"
+                                        BackgroundColor="#F3F4F6"
+                                        Padding="12"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 16">
+                                    <VerticalStackLayout Spacing="3">
+                                        <Label Text="Süre"
+                                               FontSize="12"
+                                               TextColor="#6B7280"/>
+                                        <Label Text="{Binding EstimatedDuration}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="#111827"/>
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <Border Grid.Row="1"
+                                        Grid.Column="1"
+                                        BackgroundColor="#F3F4F6"
+                                        Padding="12"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 16">
+                                    <VerticalStackLayout Spacing="3">
+                                        <Label Text="Dayanıklılık"
+                                               FontSize="12"
+                                               TextColor="#6B7280"/>
+                                        <Label Text="{Binding DurabilityText}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="#22C55E"/>
+                                    </VerticalStackLayout>
+                                </Border>
+
+                            </Grid>
+
+                            <Label Text="Detaylı raporu görüntülemek için karta dokunun"
+                                   FontSize="12"
+                                   TextColor="#9CA3AF"
+                                   HorizontalTextAlignment="Center"
+                                   Margin="0,4,0,0"/>
+
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

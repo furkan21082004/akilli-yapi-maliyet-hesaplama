@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AkilliYapiHesaplama.Views.AyarlarPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F7F8FC"
+    Shell.NavBarIsVisible="False"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- HEADER -->
+        <Grid Padding="22,24,22,10"
+              ColumnDefinitions="44,*">
+
+            <Label Text="‹"
+                   FontSize="42"
+                   TextColor="#111827"
+                   VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="Geri_Clicked"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+            <VerticalStackLayout Grid.Column="1"
+                                 Spacing="2"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center"
+                                 Margin="-44,0,0,0">
+
+                <Label Text="Ayarlar"
+                       FontSize="25"
+                       FontAttributes="Bold"
+                       TextColor="#111827"
+                       HorizontalTextAlignment="Center"/>
+
+                <Label Text="Uygulama bilgileri ve tercihler"
+                       FontSize="13"
+                       TextColor="#6B7280"
+                       HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+
+        <ScrollView Grid.Row="1"
+                    VerticalScrollBarVisibility="Never">
+
+            <VerticalStackLayout Padding="22,10,22,28"
+                                 Spacing="18">
+
+                <!-- APP HERO CARD -->
+                <Border BackgroundColor="#FF7B1C"
+                        Padding="22"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 28">
+
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="14">
+
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Akıllı Yapı Hesaplama"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   TextColor="White"/>
+
+                            <Label Text="Yapı maliyeti, kalite paketi, malzeme analizi ve raporlama süreçlerini tek ekranda yöneten mobil hesaplama uygulaması."
+                                   FontSize="13"
+                                   TextColor="#FFF0E6"
+                                   LineBreakMode="WordWrap"/>
+
+                            <Border BackgroundColor="#FFE1C7"
+                                    Padding="12,6"
+                                    StrokeThickness="0"
+                                    HorizontalOptions="Start"
+                                    StrokeShape="RoundRectangle 18">
+
+                                <Label Text="Sürüm 1.0.0"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="#FF7B1C"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <Border Grid.Column="1"
+                                BackgroundColor="#FFE1C7"
+                                WidthRequest="70"
+                                HeightRequest="70"
+                                StrokeThickness="0"
+                                VerticalOptions="Center"
+                                StrokeShape="RoundRectangle 22">
+
+                            <Label Text="🏠"
+                                   FontSize="34"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- GENEL BİLGİ -->
+                <Label Text="Genel Bilgiler"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="#111827"
+                       Margin="0,8,0,0"/>
+
+                <Border BackgroundColor="White"
+                        Padding="18"
+                        Stroke="#E5E7EB"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 24">
+
+                    <VerticalStackLayout Spacing="14">
+
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="14">
+                            <Border BackgroundColor="#FFF3E8"
+                                    WidthRequest="52"
+                                    HeightRequest="52"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 18">
+
+                                <Label Text="₺"
+                                       FontSize="26"
+                                       FontAttributes="Bold"
+                                       TextColor="#FF7B1C"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="3"
+                                                 VerticalOptions="Center">
+                                <Label Text="Maliyet Hesaplama"
+                                       FontSize="17"
+                                       FontAttributes="Bold"
+                                       TextColor="#111827"/>
+
+                                <Label Text="Yapı alanı, kalite paketi ve seçilen malzemelere göre tahmini maliyet analizi yapılır."
+                                       FontSize="13"
+                                       TextColor="#6B7280"
+                                       LineBreakMode="WordWrap"/>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <BoxView HeightRequest="1"
+                                 Color="#F1F5F9"/>
+
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="14">
+                            <Border BackgroundColor="#EAF8EE"
+                                    WidthRequest="52"
+                                    HeightRequest="52"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 18">
+
+                                <Label Text="✓"
+                                       FontSize="28"
+                                       FontAttributes="Bold"
+                                       TextColor="#22C55E"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="3"
+                                                 VerticalOptions="Center">
+                                <Label Text="Rapor Kaydetme"
+                                       FontSize="17"
+                                       FontAttributes="Bold"
+                                       TextColor="#111827"/>
+
+                                <Label Text="Oluşturulan raporlar cihaz üzerinde yerel olarak saklanır ve Raporlar ekranından tekrar görüntülenebilir."
+                                       FontSize="13"
+                                       TextColor="#6B7280"
+                                       LineBreakMode="WordWrap"/>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <BoxView HeightRequest="1"
+                                 Color="#F1F5F9"/>
+
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="14">
+                            <Border BackgroundColor="#E8F2FF"
+                                    WidthRequest="52"
+                                    HeightRequest="52"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 18">
+
+                                <Label Text="📊"
+                                       FontSize="24"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="3"
+                                                 VerticalOptions="Center">
+                                <Label Text="Analiz ve Grafikler"
+                                       FontSize="17"
+                                       FontAttributes="Bold"
+                                       TextColor="#111827"/>
+
+                                <Label Text="Maliyet dağılımı, kalite karşılaştırması, malzeme grubu analizi ve dayanıklılık skoru görsel olarak sunulur."
+                                       FontSize="13"
+                                       TextColor="#6B7280"
+                                       LineBreakMode="WordWrap"/>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- UYGULAMA KAPSAMI -->
+                <Label Text="Uygulama Kapsamı"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="#111827"
+                       Margin="0,8,0,0"/>
+
+                <Grid ColumnDefinitions="*,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="12"
+                      RowSpacing="12">
+
+                    <Border BackgroundColor="White"
+                            Padding="16"
+                            Stroke="#E5E7EB"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 22">
+
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Yapı Türleri"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="#111827"/>
+
+                            <Label Text="Villa, apartman ve ticari bina hesaplamaları desteklenir."
+                                   FontSize="12"
+                                   TextColor="#6B7280"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="1"
+                            BackgroundColor="White"
+                            Padding="16"
+                            Stroke="#E5E7EB"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 22">
+
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Kalite Paketleri"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="#111827"/>
+
+                            <Label Text="Ekonomik, Standart ve Premium seçenekleri karşılaştırılır."
+                                   FontSize="12"
+                                   TextColor="#6B7280"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1"
+                            BackgroundColor="White"
+                            Padding="16"
+                            Stroke="#E5E7EB"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 22">
+
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Yerel Kayıt"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="#111827"/>
+
+                            <Label Text="Raporlar cihaz hafızasında JSON yapısıyla tutulur."
+                                   FontSize="12"
+                                   TextColor="#6B7280"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1"
+                            Grid.Column="1"
+                            BackgroundColor="White"
+                            Padding="16"
+                            Stroke="#E5E7EB"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 22">
+
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Tahmini Değerler"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="#111827"/>
+
+                            <Label Text="Sonuçlar yaklaşık maliyet analizi amacıyla sunulur."
+                                   FontSize="12"
+                                   TextColor="#6B7280"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+
+                <!-- YASAL BİLGİ -->
+                <Label Text="Yasal ve Lisans Bilgisi"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="#111827"
+                       Margin="0,8,0,0"/>
+
+                <Border BackgroundColor="White"
+                        Padding="18"
+                        Stroke="#E5E7EB"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 24">
+
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label Text="Bu uygulama eğitim ve proje geliştirme amacıyla hazırlanmıştır."
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="#111827"/>
+
+                        <Label Text="Uygulama içerisinde yer alan hesaplamalar, maliyet değerleri ve analiz sonuçları tahmini niteliktedir. Gerçek inşaat maliyetleri; bölge, piyasa koşulları, malzeme fiyatları, işçilik giderleri ve proje detaylarına göre değişiklik gösterebilir."
+                               FontSize="13"
+                               TextColor="#6B7280"
+                               LineBreakMode="WordWrap"/>
+
+                        <BoxView HeightRequest="1"
+                                 Color="#F1F5F9"/>
+
+                        <Label Text="Tüm tasarım, hesaplama akışı ve uygulama içeriği Akıllı Yapı Hesaplama Projesi kapsamında geliştirilmiştir."
+                               FontSize="13"
+                               TextColor="#6B7280"
+                               LineBreakMode="WordWrap"/>
+
+                        <Border BackgroundColor="#F9FAFB"
+                                Padding="14"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 18">
+
+                            <Label Text="Lisans: Bu uygulamaya ait tüm haklar geliştiriciye aittir."
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="#111827"
+                                   LineBreakMode="WordWrap"/>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- GELİŞTİRİCİ -->
+                <Label Text="Geliştirici"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="#111827"
+                       Margin="0,8,0,0"/>
+
+                <Border BackgroundColor="White"
+                        Padding="18"
+                        Stroke="#E5E7EB"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 24">
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="14">
+
+                        <Border BackgroundColor="#111827"
+                                WidthRequest="58"
+                                HeightRequest="58"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 20">
+
+                            <Label Text="AY"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="4"
+                                             VerticalOptions="Center">
+                            <Label Text="Akıllı Yapı Hesaplama Projesi"
+                                   FontSize="17"
+                                   FontAttributes="Bold"
+                                   TextColor="#111827"/>
+
+                            <Label Text=".NET MAUI ile geliştirilen mobil yapı maliyeti analiz uygulaması."
+                                   FontSize="13"
+                                   TextColor="#6B7280"
+                                   LineBreakMode="WordWrap"/>
+
+                            <Label Text="2026"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="#FF7B1C"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Label Text="© 2026 Akıllı Yapı Hesaplama. Tüm hakları saklıdır."
+                       FontSize="12"
+                       TextColor="#9CA3AF"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,12,0,0"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

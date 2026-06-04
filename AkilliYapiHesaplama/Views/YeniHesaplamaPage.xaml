@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AkilliYapiHesaplama.Views.YeniHesaplamaPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F8F7F4"
+    Shell.NavBarIsVisible="False"
+    NavigationPage.HasNavigationBar="False">
+
+    <ScrollView VerticalScrollBarVisibility="Never">
+
+        <VerticalStackLayout Padding="24,20,24,28"
+                             Spacing="18">
+
+            <!-- HEADER -->
+            <Grid ColumnDefinitions="Auto,*,Auto">
+
+                <Label Text="‹"
+                       FontSize="36"
+                       TextColor="#1B1A17"
+                       VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="Geri_Clicked"/>
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <Label Grid.Column="1"
+                       Text="Yeni Hesaplama"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="#1B1A17"/>
+
+                <BoxView Grid.Column="2"
+                         WidthRequest="36"
+                         HeightRequest="36"
+                         Color="Transparent"/>
+
+            </Grid>
+
+            <!-- STEP BAR -->
+            <Grid ColumnDefinitions="*,*,*,*,*,*,*"
+                  ColumnSpacing="4"
+                  Margin="0,4,0,2">
+
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="5">
+                    <Border BackgroundColor="#FF8303"
+                            WidthRequest="32"
+                            HeightRequest="32"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+                        <Label Text="1"
+                               TextColor="White"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Yapı"
+                           FontSize="9"
+                           TextColor="#FF8303"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" Spacing="5">
+                    <Border BackgroundColor="#F0E3CA"
+                            WidthRequest="32"
+                            HeightRequest="32"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+                        <Label Text="2"
+                               TextColor="#A35709"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Bilgi"
+                           FontSize="9"
+                           TextColor="#A35709"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center" Spacing="5">
+                    <Border BackgroundColor="#F0E3CA"
+                            WidthRequest="32"
+                            HeightRequest="32"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+                        <Label Text="3"
+                               TextColor="#A35709"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Özellik"
+                           FontSize="9"
+                           TextColor="#A35709"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="3" HorizontalOptions="Center" Spacing="5">
+                    <Border BackgroundColor="#F0E3CA"
+                            WidthRequest="32"
+                            HeightRequest="32"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+                        <Label Text="4"
+                               TextColor="#A35709"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Kalite"
+                           FontSize="9"
+                           TextColor="#A35709"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="4" HorizontalOptions="Center" Spacing="5">
+                    <Border BackgroundColor="#F0E3CA"
+                            WidthRequest="32"
+                            HeightRequest="32"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+                        <Label Text="5"
+                               TextColor="#A35709"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Malzeme"
+                           FontSize="8"
+                           TextColor="#A35709"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="5" HorizontalOptions="Center" Spacing="5">
+                    <Border BackgroundColor="#F0E3CA"
+                            WidthRequest="32"
+                            HeightRequest="32"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+                        <Label Text="6"
+                               TextColor="#A35709"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Sonuç"
+                           FontSize="9"
+                           TextColor="#A35709"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="6" HorizontalOptions="Center" Spacing="5">
+                    <Border BackgroundColor="#F0E3CA"
+                            WidthRequest="32"
+                            HeightRequest="32"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+                        <Label Text="7"
+                               TextColor="#A35709"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Rapor"
+                           FontSize="9"
+                           TextColor="#A35709"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+            </Grid>
+
+            <!-- HERO -->
+            <Border BackgroundColor="#FF8303"
+                    Padding="20"
+                    StrokeThickness="0"
+                    HeightRequest="150">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="28"/>
+                </Border.StrokeShape>
+
+                <Grid ColumnDefinitions="*,145">
+
+                    <VerticalStackLayout Spacing="8"
+                                         VerticalOptions="Center">
+                        <Label Text="1) Yapı türünü seçerek devam edin"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#F0E3CA"
+                               LineBreakMode="WordWrap"/>
+                    </VerticalStackLayout>
+
+                    <Image Grid.Column="1"
+                           Source="step1_assets/house_main.png"
+                           HeightRequest="115"
+                           WidthRequest="140"
+                           Aspect="AspectFit"
+                           HorizontalOptions="End"
+                           VerticalOptions="Center"/>
+                </Grid>
+
+            </Border>
+
+            <!-- VILLA -->
+            <Border x:Name="VillaCard"
+                    Stroke="#FF8303"
+                    StrokeThickness="2"
+                    Padding="16"
+                    BackgroundColor="White">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="Villa_Clicked"/>
+                </Border.GestureRecognizers>
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22"/>
+                </Border.StrokeShape>
+
+                <Grid ColumnDefinitions="80,*,Auto">
+
+                    <Image Source="step1_assets/villa.png"
+                           HeightRequest="65"
+                           WidthRequest="65"
+                           Aspect="AspectFit"
+                           VerticalOptions="Center"/>
+
+                    <VerticalStackLayout Grid.Column="1"
+                                         VerticalOptions="Center"
+                                         Spacing="3">
+                        <Label Text="Villa"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#1B1A17"/>
+
+                        <Label Text="Müstakil konut yapıları"
+                               FontSize="14"
+                               TextColor="#6B7280"/>
+                    </VerticalStackLayout>
+
+                    <Label x:Name="VillaCheck"
+                           Grid.Column="2"
+                           Text="✓"
+                           FontSize="28"
+                           TextColor="#FF8303"
+                           VerticalOptions="Center"/>
+                </Grid>
+
+            </Border>
+
+            <!-- APARTMAN -->
+            <Border x:Name="ApartmanCard"
+                    Padding="16"
+                    BackgroundColor="White"
+                    Stroke="#ECECEC"
+                    StrokeThickness="1">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="Apartman_Clicked"/>
+                </Border.GestureRecognizers>
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22"/>
+                </Border.StrokeShape>
+
+                <Grid ColumnDefinitions="80,*,Auto">
+
+                    <Image Source="step1_assets/apartments.png"
+                           HeightRequest="65"
+                           WidthRequest="65"
+                           Aspect="AspectFit"
+                           VerticalOptions="Center"/>
+
+                    <VerticalStackLayout Grid.Column="1"
+                                         VerticalOptions="Center"
+                                         Spacing="3">
+                        <Label Text="Apartman"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#1B1A17"/>
+
+                        <Label Text="Çok katlı konut yapıları"
+                               FontSize="14"
+                               TextColor="#6B7280"/>
+                    </VerticalStackLayout>
+
+                    <Label x:Name="ApartmanCheck"
+                           Grid.Column="2"
+                           Text="✓"
+                           FontSize="28"
+                           TextColor="#FF8303"
+                           VerticalOptions="Center"
+                           IsVisible="False"/>
+                </Grid>
+
+            </Border>
+
+            <!-- TICARI -->
+            <Border x:Name="TicariCard"
+                    Padding="16"
+                    BackgroundColor="White"
+                    Stroke="#ECECEC"
+                    StrokeThickness="1">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="TicariBina_Clicked"/>
+                </Border.GestureRecognizers>
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22"/>
+                </Border.StrokeShape>
+
+                <Grid ColumnDefinitions="80,*,Auto">
+
+                    <Image Source="step1_assets/commercial.png"
+                           HeightRequest="65"
+                           WidthRequest="65"
+                           Aspect="AspectFit"
+                           VerticalOptions="Center"/>
+
+                    <VerticalStackLayout Grid.Column="1"
+                                         VerticalOptions="Center"
+                                         Spacing="3">
+                        <Label Text="Ticari Bina"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#1B1A17"/>
+
+                        <Label Text="İşyeri ve ofis yapıları"
+                               FontSize="14"
+                               TextColor="#6B7280"/>
+                    </VerticalStackLayout>
+
+                    <Label x:Name="TicariCheck"
+                           Grid.Column="2"
+                           Text="✓"
+                           FontSize="28"
+                           TextColor="#FF8303"
+                           VerticalOptions="Center"
+                           IsVisible="False"/>
+                </Grid>
+
+            </Border>
+
+            <!-- BİLGİ KARTI -->
+            <Border BackgroundColor="#F0E3CA"
+                    Padding="16"
+                    StrokeThickness="0">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18"/>
+                </Border.StrokeShape>
+
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="12">
+
+                    <Label Grid.Column="1"
+                           Text="Bilgi : Doğru yapı türü seçimi, maliyet hesaplamasının daha doğru yapılmasını sağlar."
+                           FontSize="14"
+                           TextColor="#A35709"/>
+                </Grid>
+
+            </Border>
+
+            <!-- DEVAM BUTONU -->
+            <Button Text="Devam Et"
+                    Clicked="DevamEt_Clicked"
+                    HeightRequest="58"
+                    CornerRadius="28"
+                    Margin="0,8,0,0"
+                    BackgroundColor="#FF8303"
+                    TextColor="White"
+                    FontSize="20"
+                    FontAttributes="Bold"/>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

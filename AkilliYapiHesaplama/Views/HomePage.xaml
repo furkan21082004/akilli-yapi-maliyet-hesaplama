@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AkilliYapiHesaplama.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F7F8FC"
+    Shell.NavBarIsVisible="False"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0" VerticalScrollBarVisibility="Never">
+
+            <VerticalStackLayout Padding="20,24,20,20" Spacing="0">
+
+                <Grid>
+                    <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
+
+                        <Label Text="Akıllı Yapı Hesaplama"
+                               FontSize="23"
+                               FontAttributes="Bold"
+                               TextColor="#111827"
+                               HorizontalTextAlignment="Center"/>
+
+                        <Label Text="Tüm hesaplamalar tek yerde"
+                               FontSize="14"
+                               TextColor="#6B7280"
+                               HorizontalTextAlignment="Center"/>
+
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Border BackgroundColor="#FF7B1C"
+                        HeightRequest="170"
+                        Padding="22,18"
+                        StrokeThickness="0"
+                        Margin="0,28,0,0">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="26"/>
+                    </Border.StrokeShape>
+
+                    <Grid ColumnDefinitions="*,150"
+                          RowDefinitions="Auto,*,Auto">
+
+                        <VerticalStackLayout Grid.Column="0"
+                                             Grid.Row="0"
+                                             Spacing="7">
+                            <Label Text="Yeni Hesaplama"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   TextColor="White"/>
+
+                            <Label Text="Projeni hemen başlat"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="#FFF0E6"/>
+                        </VerticalStackLayout>
+
+                        <Image Grid.Column="1"
+                               Grid.RowSpan="3"
+                               Source="step1_assets/house_main.png"
+                               WidthRequest="145"
+                               HeightRequest="130"
+                               Aspect="AspectFit"
+                               HorizontalOptions="End"
+                               VerticalOptions="Center"/>
+
+                        <Button Grid.Column="0"
+                                Grid.Row="2"
+                                Text="➜"
+                                WidthRequest="56"
+                                HeightRequest="56"
+                                CornerRadius="28"
+                                BackgroundColor="#FFE1C7"
+                                TextColor="#FF7B1C"
+                                FontSize="27"
+                                Padding="0"
+                                HorizontalOptions="Start"
+                                VerticalOptions="End"
+                                Clicked="YeniHesaplama_Clicked"/>
+                    </Grid>
+                </Border>
+
+                <Label Text="İşlemler"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#111827"
+                       Margin="0,28,0,16"/>
+
+                <VerticalStackLayout Spacing="22">
+
+                    <Border BackgroundColor="#EAF8EE"
+                            Padding="20"
+                            HeightRequest="125"
+                            StrokeThickness="0">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="Raporlar_Clicked"/>
+                        </Border.GestureRecognizers>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="26"/>
+                        </Border.StrokeShape>
+
+                        <Grid ColumnDefinitions="Auto,*,Auto"
+                              ColumnSpacing="20">
+
+                            <Border BackgroundColor="White"
+                                    WidthRequest="72"
+                                    HeightRequest="72"
+                                    StrokeThickness="0"
+                                    VerticalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="20"/>
+                                </Border.StrokeShape>
+
+                                <Image Source="step1_assets/projects.png"
+                                       WidthRequest="50"
+                                       HeightRequest="50"
+                                       Aspect="AspectFit"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="4"
+                                                 VerticalOptions="Center">
+                                <Label Text="Raporlar"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       TextColor="#111827"/>
+
+                                <Label Text="Kaydettiğiniz yapı maliyet raporları burada görünür."
+                                       FontSize="13"
+                                       TextColor="#4B5563"
+                                       LineBreakMode="WordWrap"/>
+                            </VerticalStackLayout>
+
+                            <Label Grid.Column="2"
+                                   Text="›"
+                                   FontSize="38"
+                                   TextColor="#6B7280"
+                                   VerticalOptions="Center"/>
+                        </Grid>
+                    </Border>
+
+                    <Border BackgroundColor="#E8F2FF"
+                            Padding="20"
+                            HeightRequest="125"
+                            StrokeThickness="0">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="Ayarlar_Clicked"/>
+                        </Border.GestureRecognizers>
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="26"/>
+                        </Border.StrokeShape>
+
+                        <Grid ColumnDefinitions="Auto,*,Auto"
+                              ColumnSpacing="20">
+
+                            <Border BackgroundColor="White"
+                                    WidthRequest="72"
+                                    HeightRequest="72"
+                                    StrokeThickness="0"
+                                    VerticalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="20"/>
+                                </Border.StrokeShape>
+
+                                <Image Source="step1_assets/settings.png"
+                                       WidthRequest="50"
+                                       HeightRequest="50"
+                                       Aspect="AspectFit"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="4"
+                                                 VerticalOptions="Center">
+                                <Label Text="Ayarlar"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       TextColor="#111827"/>
+
+                                <Label Text="Uygulama tercihlerinizi buradan düzenleyin."
+                                       FontSize="13"
+                                       TextColor="#4B5563"
+                                       LineBreakMode="WordWrap"/>
+                            </VerticalStackLayout>
+
+                            <Label Grid.Column="2"
+                                   Text="›"
+                                   FontSize="38"
+                                   TextColor="#6B7280"
+                                   VerticalOptions="Center"/>
+                        </Grid>
+                    </Border>
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+        <Image Grid.Row="1"
+               Source="step1_assets/skyline.png"
+               HeightRequest="115"
+               Aspect="AspectFill"
+               HorizontalOptions="Fill"
+               VerticalOptions="End"/>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AkilliYapiHesaplama.Views.YapiOzellikleriPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F8F7F4"
+    Shell.NavBarIsVisible="False"
+    NavigationPage.HasNavigationBar="False">
+
+    <ScrollView VerticalScrollBarVisibility="Never">
+
+        <VerticalStackLayout Padding="24,20,24,28"
+                             Spacing="18">
+
+            <!-- HEADER -->
+            <Grid ColumnDefinitions="Auto,*,Auto">
+
+                <Label Text="‹"
+                       FontSize="36"
+                       TextColor="#1B1A17"
+                       VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="Geri_Clicked"/>
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <Label Grid.Column="1"
+                       Text="Yapı Özellikleri"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="#1B1A17"/>
+
+                <BoxView Grid.Column="2"
+                         WidthRequest="36"
+                         HeightRequest="36"
+                         Color="Transparent"/>
+
+            </Grid>
+
+            <!-- STEP BAR -->
+            <Grid ColumnDefinitions="*,*,*,*,*,*,*"
+                  ColumnSpacing="4"
+                  Margin="0,4,0,4">
+
+                <VerticalStackLayout Grid.Column="0" Spacing="5" HorizontalOptions="Center">
+                    <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#FF8303" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                        <Label Text="1" TextColor="White" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Yapı" TextColor="#A35709" FontSize="9" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" Spacing="5" HorizontalOptions="Center">
+                    <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#FF8303" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                        <Label Text="2" TextColor="White" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Bilgi" TextColor="#A35709" FontSize="9" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="2" Spacing="5" HorizontalOptions="Center">
+                    <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#FF8303" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                        <Label Text="3" TextColor="White" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Özellik" TextColor="#FF8303" FontSize="8" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="3" Spacing="5" HorizontalOptions="Center">
+                    <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#F0E3CA" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                        <Label Text="4" TextColor="#A35709" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Kalite" TextColor="#A35709" FontSize="9" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="4" Spacing="5" HorizontalOptions="Center">
+                    <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#F0E3CA" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                        <Label Text="5" TextColor="#A35709" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Malzeme" TextColor="#A35709" FontSize="8" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="5" Spacing="5" HorizontalOptions="Center">
+                    <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#F0E3CA" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                        <Label Text="6" TextColor="#A35709" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Sonuç" TextColor="#A35709" FontSize="9" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="6" Spacing="5" HorizontalOptions="Center">
+                    <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#F0E3CA" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                        <Label Text="7" TextColor="#A35709" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Rapor" TextColor="#A35709" FontSize="9" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+            </Grid>
+
+            <!-- HERO -->
+            <Border BackgroundColor="#FF8303"
+                    Padding="20"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 28"
+                    HeightRequest="160">
+
+                <Grid ColumnDefinitions="*,145">
+
+                    <VerticalStackLayout Spacing="8"
+                                         VerticalOptions="Center">
+
+                        <Label Text="3) Yapı özelliklerini belirleyin"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#F0E3CA"
+                               LineBreakMode="WordWrap"/>
+
+                        <Label Text="Oda, banyo, kapı ve pencere sayılarını girin. Girilen bilgiler tek kat içindir."
+                               FontSize="13"
+                               TextColor="#FFF0E6"
+                               LineBreakMode="WordWrap"/>
+
+                    </VerticalStackLayout>
+
+                    <Image Grid.Column="1"
+                           Source="step3_assets/house.png"
+                           HeightRequest="120"
+                           WidthRequest="140"
+                           Aspect="AspectFit"
+                           HorizontalOptions="End"
+                           VerticalOptions="Center"/>
+                </Grid>
+
+            </Border>
+
+            <!-- ODA -->
+            <Border BackgroundColor="White" Padding="16" Stroke="#ECECEC" StrokeThickness="1" StrokeShape="RoundRectangle 22">
+                <Grid ColumnDefinitions="62,*,Auto" ColumnSpacing="14">
+
+                    <Border BackgroundColor="#F0E3CA" WidthRequest="58" HeightRequest="58" StrokeThickness="0" StrokeShape="RoundRectangle 16" VerticalOptions="Center">
+                        <Image Source="step3_assets/room.png" WidthRequest="38" HeightRequest="38" Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
+                        <Label Text="Oda Sayısı" FontSize="18" FontAttributes="Bold" TextColor="#1B1A17"/>
+                        <Label Text="Tek kattaki oda sayısı" FontSize="13" TextColor="#6B7280"/>
+                    </VerticalStackLayout>
+
+                    <Grid Grid.Column="2" ColumnDefinitions="Auto,44,Auto" ColumnSpacing="8" VerticalOptions="Center">
+                        <Button Text="-" Clicked="OdaAzalt_Clicked" WidthRequest="38" HeightRequest="38" CornerRadius="19" Padding="0" BackgroundColor="#F0E3CA" TextColor="#A35709" FontSize="20" FontAttributes="Bold"/>
+                        <Label x:Name="OdaSayisiLabel" Grid.Column="1" Text="1" FontSize="20" FontAttributes="Bold" TextColor="#1B1A17" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        <Button Grid.Column="2" Text="+" Clicked="OdaArtir_Clicked" WidthRequest="38" HeightRequest="38" CornerRadius="19" Padding="0" BackgroundColor="#FF8303" TextColor="White" FontSize="20" FontAttributes="Bold"/>
+                    </Grid>
+
+                </Grid>
+            </Border>
+
+            <!-- BANYO -->
+            <Border BackgroundColor="White" Padding="16" Stroke="#ECECEC" StrokeThickness="1" StrokeShape="RoundRectangle 22">
+                <Grid ColumnDefinitions="62,*,Auto" ColumnSpacing="14">
+
+                    <Border BackgroundColor="#F0E3CA" WidthRequest="58" HeightRequest="58" StrokeThickness="0" StrokeShape="RoundRectangle 16" VerticalOptions="Center">
+                        <Image Source="step3_assets/bathroom.png" WidthRequest="38" HeightRequest="38" Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
+                        <Label Text="Banyo Sayısı" FontSize="18" FontAttributes="Bold" TextColor="#1B1A17"/>
+                        <Label Text="Tek kattaki banyo ve WC alanları" FontSize="13" TextColor="#6B7280"/>
+                    </VerticalStackLayout>
+
+                    <Grid Grid.Column="2" ColumnDefinitions="Auto,44,Auto" ColumnSpacing="8" VerticalOptions="Center">
+                        <Button Text="-" Clicked="BanyoAzalt_Clicked" WidthRequest="38" HeightRequest="38" CornerRadius="19" Padding="0" BackgroundColor="#F0E3CA" TextColor="#A35709" FontSize="20" FontAttributes="Bold"/>
+                        <Label x:Name="BanyoSayisiLabel" Grid.Column="1" Text="1" FontSize="20" FontAttributes="Bold" TextColor="#1B1A17" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        <Button Grid.Column="2" Text="+" Clicked="BanyoArtir_Clicked" WidthRequest="38" HeightRequest="38" CornerRadius="19" Padding="0" BackgroundColor="#FF8303" TextColor="White" FontSize="20" FontAttributes="Bold"/>
+                    </Grid>
+
+                </Grid>
+            </Border>
+
+            <!-- KAPI -->
+            <Border BackgroundColor="White" Padding="16" Stroke="#ECECEC" StrokeThickness="1" StrokeShape="RoundRectangle 22">
+                <Grid ColumnDefinitions="62,*,Auto" ColumnSpacing="14">
+
+                    <Border BackgroundColor="#F0E3CA" WidthRequest="58" HeightRequest="58" StrokeThickness="0" StrokeShape="RoundRectangle 16" VerticalOptions="Center">
+                        <Image Source="step3_assets/door.png" WidthRequest="38" HeightRequest="38" Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
+                        <Label Text="Kapı Sayısı" FontSize="18" FontAttributes="Bold" TextColor="#1B1A17"/>
+                        <Label Text="Tek kattaki iç ve dış kapılar" FontSize="13" TextColor="#6B7280"/>
+                    </VerticalStackLayout>
+
+                    <Grid Grid.Column="2" ColumnDefinitions="Auto,44,Auto" ColumnSpacing="8" VerticalOptions="Center">
+                        <Button Text="-" Clicked="KapiAzalt_Clicked" WidthRequest="38" HeightRequest="38" CornerRadius="19" Padding="0" BackgroundColor="#F0E3CA" TextColor="#A35709" FontSize="20" FontAttributes="Bold"/>
+                        <Label x:Name="KapiSayisiLabel" Grid.Column="1" Text="5" FontSize="20" FontAttributes="Bold" TextColor="#1B1A17" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        <Button Grid.Column="2" Text="+" Clicked="KapiArtir_Clicked" WidthRequest="38" HeightRequest="38" CornerRadius="19" Padding="0" BackgroundColor="#FF8303" TextColor="White" FontSize="20" FontAttributes="Bold"/>
+                    </Grid>
+
+                </Grid>
+            </Border>
+
+            <!-- PENCERE -->
+            <Border BackgroundColor="White" Padding="16" Stroke="#ECECEC" StrokeThickness="1" StrokeShape="RoundRectangle 22">
+                <Grid ColumnDefinitions="62,*,Auto" ColumnSpacing="14">
+
+                    <Border BackgroundColor="#F0E3CA" WidthRequest="58" HeightRequest="58" StrokeThickness="0" StrokeShape="RoundRectangle 16" VerticalOptions="Center">
+                        <Image Source="step3_assets/window.png" WidthRequest="38" HeightRequest="38" Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
+                        <Label Text="Pencere Sayısı" FontSize="18" FontAttributes="Bold" TextColor="#1B1A17"/>
+                        <Label Text="Tek kattaki cephe açıklıkları" FontSize="13" TextColor="#6B7280"/>
+                    </VerticalStackLayout>
+
+                    <Grid Grid.Column="2" ColumnDefinitions="Auto,44,Auto" ColumnSpacing="8" VerticalOptions="Center">
+                        <Button Text="-" Clicked="PencereAzalt_Clicked" WidthRequest="38" HeightRequest="38" CornerRadius="19" Padding="0" BackgroundColor="#F0E3CA" TextColor="#A35709" FontSize="20" FontAttributes="Bold"/>
+                        <Label x:Name="PencereSayisiLabel" Grid.Column="1" Text="4" FontSize="20" FontAttributes="Bold" TextColor="#1B1A17" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        <Button Grid.Column="2" Text="+" Clicked="PencereArtir_Clicked" WidthRequest="38" HeightRequest="38" CornerRadius="19" Padding="0" BackgroundColor="#FF8303" TextColor="White" FontSize="20" FontAttributes="Bold"/>
+                    </Grid>
+
+                </Grid>
+            </Border>
+
+            <!-- ALT BUTONLAR -->
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="18"
+                  Margin="0,8,0,0">
+
+                <Button Text="Geri"
+                        Clicked="Geri_Clicked"
+                        HeightRequest="58"
+                        CornerRadius="18"
+                        BackgroundColor="Transparent"
+                        BorderColor="#FF8303"
+                        BorderWidth="1.5"
+                        TextColor="#FF8303"
+                        FontSize="17"
+                        FontAttributes="Bold"/>
+
+                <Button Grid.Column="1"
+                        Text="Devam Et"
+                        Clicked="DevamEt_Clicked"
+                        HeightRequest="58"
+                        CornerRadius="18"
+                        BackgroundColor="#FF8303"
+                        TextColor="White"
+                        FontSize="17"
+                        FontAttributes="Bold"/>
+
+            </Grid>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

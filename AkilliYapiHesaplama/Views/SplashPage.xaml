@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AkilliYapiHesaplama.Views.SplashPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource Primary}">
+
+    <Grid>
+        <VerticalStackLayout VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             Spacing="16">
+
+            <Frame WidthRequest="110"
+                   HeightRequest="110"
+                   CornerRadius="24"
+                   BackgroundColor="White"
+                   HasShadow="False"
+                   Padding="18">
+
+                <Label Text="🏗"
+                       FontSize="44"
+                       TextColor="{StaticResource Primary}"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="Center"/>
+            </Frame>
+
+            <Label Text="Akıllı Yapı Hesaplama"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalTextAlignment="Center"/>
+
+            <Label Text="Yapı maliyetini akıllıca planla"
+                   FontSize="14"
+                   TextColor="#F5F5F5"
+                   HorizontalTextAlignment="Center"/>
+
+            <ActivityIndicator IsRunning="True"
+                               Color="White"
+                               WidthRequest="40"
+                               HeightRequest="40"/>
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>

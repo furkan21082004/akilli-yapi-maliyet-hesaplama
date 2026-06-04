@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AkilliYapiHesaplama.Views.RaporPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:chart="clr-namespace:Syncfusion.Maui.Charts;assembly=Syncfusion.Maui.Charts"
+    BackgroundColor="#F8FAFC"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Grid
+            Padding="20,18"
+            BackgroundColor="#FFFFFF"
+            ColumnDefinitions="Auto,*">
+
+            <Button
+                Text="‹"
+                FontSize="30"
+                WidthRequest="44"
+                HeightRequest="44"
+                CornerRadius="22"
+                BackgroundColor="#F1F5F9"
+                TextColor="#0F172A"
+                Clicked="Geri_Clicked" />
+
+            <VerticalStackLayout Grid.Column="1" Margin="14,0,0,0">
+                <Label Text="7) Rapor"
+                       FontSize="14"
+                       TextColor="#F97316"
+                       FontAttributes="Bold" />
+
+                <Label Text="Yapı Maliyet Analizi"
+                       FontSize="23"
+                       FontAttributes="Bold"
+                       TextColor="#0F172A" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="18">
+
+                <!-- HERO -->
+                <Border
+                    StrokeThickness="0"
+                    BackgroundColor="#F97316"
+                    StrokeShape="RoundRectangle 28"
+                    Padding="22">
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Tahmini Toplam Maliyet"
+                                   TextColor="#FFF7ED"
+                                   FontSize="15"
+                                   FontAttributes="Bold" />
+
+                            <Label x:Name="ToplamMaliyetLabel"
+                                   Text="₺0"
+                                   TextColor="White"
+                                   FontSize="31"
+                                   FontAttributes="Bold"
+                                   LineBreakMode="TailTruncation" />
+
+                            <Label x:Name="BirimMaliyetLabel"
+                                   Text="₺0 / m²"
+                                   TextColor="#FFEDD5"
+                                   FontSize="13" />
+
+                            <Label x:Name="KaliteLabel"
+                                   Text="Standart kalite paketi"
+                                   TextColor="#FFEDD5"
+                                   FontSize="14" />
+                        </VerticalStackLayout>
+
+                        <Image x:Name="YapiImage"
+                               Grid.Column="1"
+                               WidthRequest="90"
+                               HeightRequest="90"
+                               Aspect="AspectFit" />
+                    </Grid>
+                </Border>
+
+                <!-- ÖZET -->
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+
+                    <Border Style="{StaticResource ReportInfoCardStyle}">
+                        <VerticalStackLayout>
+                            <Label Text="Yapı Türü" Style="{StaticResource ReportSmallTitleStyle}" />
+                            <Label x:Name="YapiTuruLabel" Style="{StaticResource ReportValueStyle}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="1" Style="{StaticResource ReportInfoCardStyle}">
+                        <VerticalStackLayout>
+                            <Label Text="Toplam Alan" Style="{StaticResource ReportSmallTitleStyle}" />
+                            <Label x:Name="AlanLabel" Style="{StaticResource ReportValueStyle}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Style="{StaticResource ReportInfoCardStyle}">
+                        <VerticalStackLayout>
+                            <Label Text="Kat Sayısı" Style="{StaticResource ReportSmallTitleStyle}" />
+                            <Label x:Name="KatLabel" Style="{StaticResource ReportValueStyle}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource ReportInfoCardStyle}">
+                        <VerticalStackLayout>
+                            <Label Text="Toplam Oda" Style="{StaticResource ReportSmallTitleStyle}" />
+                            <Label x:Name="OdaLabel" Style="{StaticResource ReportValueStyle}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="2" Grid.ColumnSpan="2" Style="{StaticResource ReportInfoCardStyle}">
+                        <VerticalStackLayout>
+                            <Label Text="Tahmini Yapım Süresi" Style="{StaticResource ReportSmallTitleStyle}" />
+                            <Label x:Name="SureLabel" Style="{StaticResource ReportValueStyle}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+
+                <!-- DAYANIKLILIK -->
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="18">
+
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout>
+                                <Label Text="Yapı Dayanıklılık Skoru"
+                                       FontSize="19"
+                                       FontAttributes="Bold"
+                                       TextColor="#0F172A" />
+
+                                <Label x:Name="DayaniklilikDurumLabel"
+                                       Text="Yüksek dayanıklılık"
+                                       FontSize="13"
+                                       TextColor="#64748B" />
+                            </VerticalStackLayout>
+
+                            <Label x:Name="DayaniklilikSkorLabel"
+                                   Grid.Column="1"
+                                   Text="88/100"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   TextColor="#F97316"
+                                   VerticalOptions="Center" />
+                        </Grid>
+
+                        <ProgressBar x:Name="DayaniklilikProgress"
+                                     Progress="0.88"
+                                     ProgressColor="#22C55E"
+                                     BackgroundColor="#E2E8F0"
+                                     HeightRequest="8" />
+
+                        <Label x:Name="DayaniklilikAciklamaLabel"
+                               Text="Kalite seçimi, kat sayısı ve yapı alanı dikkate alınarak hesaplandı."
+                               FontSize="13"
+                               TextColor="#64748B"
+                               LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- MALİYET DAĞILIMI DOUGHNUT -->
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="18">
+
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label Text="Maliyet Dağılımı"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="#0F172A" />
+
+                        <Label Text="Toplam maliyetin ana yapı kalemlerine göre dağılımını gösterir."
+                               FontSize="13"
+                               TextColor="#64748B" />
+
+                        <chart:SfCircularChart HeightRequest="250">
+                            <chart:DoughnutSeries
+                                ItemsSource="{Binding MaliyetDagilimi}"
+                                XBindingPath="Kategori"
+                                YBindingPath="Tutar"
+                                InnerRadius="0.58"
+                                PaletteBrushes="{Binding ChartBrushes}"
+                                ShowDataLabels="False" />
+                        </chart:SfCircularChart>
+
+                        <CollectionView ItemsSource="{Binding MaliyetDagilimi}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="0,6" ColumnDefinitions="Auto,*,Auto">
+                                        <BoxView WidthRequest="12"
+                                                 HeightRequest="12"
+                                                 CornerRadius="6"
+                                                 Color="{Binding Renk}"
+                                                 VerticalOptions="Center" />
+
+                                        <Label Grid.Column="1"
+                                               Margin="10,0,0,0"
+                                               Text="{Binding KategoriYuzdeText}"
+                                               FontSize="14"
+                                               TextColor="#0F172A" />
+
+                                        <Label Grid.Column="2"
+                                               Text="{Binding TutarText}"
+                                               FontSize="13"
+                                               FontAttributes="Bold"
+                                               TextColor="#F97316" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- KALİTE KARŞILAŞTIRMA -->
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="18">
+
+                    <VerticalStackLayout Spacing="14">
+
+                        <Label Text="Kalite Paketleri Karşılaştırması"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="#0F172A" />
+
+                        <Label Text="Aynı yapı için kalite seçimi değişirse tahmini toplam maliyetin nasıl değişeceğini gösterir."
+                               FontSize="13"
+                               TextColor="#64748B" />
+
+                        <chart:SfCartesianChart HeightRequest="280">
+
+                            <chart:SfCartesianChart.XAxes>
+                                <chart:CategoryAxis />
+                            </chart:SfCartesianChart.XAxes>
+
+                            <chart:SfCartesianChart.YAxes>
+                                <chart:NumericalAxis />
+                            </chart:SfCartesianChart.YAxes>
+
+                            <chart:ColumnSeries
+                                ItemsSource="{Binding KaliteKarsilastirma}"
+                                XBindingPath="Paket"
+                                YBindingPath="Tutar"
+                                PaletteBrushes="{Binding BarBrushes}"
+                                ShowDataLabels="False" />
+
+                        </chart:SfCartesianChart>
+
+                        <CollectionView ItemsSource="{Binding KaliteKarsilastirma}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <VerticalStackLayout Spacing="5" Padding="0,4">
+
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Text="{Binding Paket}"
+                                                   FontSize="13"
+                                                   TextColor="#64748B" />
+
+                                            <Label Grid.Column="1"
+                                                   Text="{Binding TutarText}"
+                                                   FontSize="13"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#0F172A" />
+                                        </Grid>
+
+                                        <ProgressBar
+                                            Progress="{Binding Progress}"
+                                            ProgressColor="{Binding Renk}"
+                                            BackgroundColor="#EADDCB"
+                                            HeightRequest="7" />
+
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- MALZEME GRUPLARI -->
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="18">
+
+                    <VerticalStackLayout Spacing="14">
+
+                        <Label Text="Malzeme Grupları Maliyet Analizi"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="#0F172A" />
+
+                        <Label Text="Hangi malzeme grubunun toplam maliyete daha fazla etki ettiğini gösterir."
+                               FontSize="13"
+                               TextColor="#64748B" />
+
+                        <chart:SfCartesianChart HeightRequest="280">
+
+                            <chart:SfCartesianChart.XAxes>
+                                <chart:CategoryAxis />
+                            </chart:SfCartesianChart.XAxes>
+
+                            <chart:SfCartesianChart.YAxes>
+                                <chart:NumericalAxis />
+                            </chart:SfCartesianChart.YAxes>
+
+                            <chart:ColumnSeries
+                                ItemsSource="{Binding MalzemeGruplari}"
+                                XBindingPath="Grup"
+                                YBindingPath="Tutar"
+                                PaletteBrushes="{Binding MaterialBrushes}"
+                                ShowDataLabels="False" />
+
+                        </chart:SfCartesianChart>
+
+                        <CollectionView ItemsSource="{Binding MalzemeGruplari}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="0,7" ColumnDefinitions="Auto,*,Auto">
+
+                                        <BoxView
+                    WidthRequest="12"
+                    HeightRequest="12"
+                    CornerRadius="6"
+                    Color="{Binding Renk}"
+                    VerticalOptions="Center" />
+
+                                        <Label
+                    Grid.Column="1"
+                    Margin="10,0,0,0"
+                    Text="{Binding Grup}"
+                    FontSize="14"
+                    TextColor="#0F172A"
+                    VerticalOptions="Center" />
+
+                                        <Label
+                    Grid.Column="2"
+                    Text="{Binding TutarText}"
+                    FontSize="13"
+                    FontAttributes="Bold"
+                    TextColor="#F97316"
+                    VerticalOptions="Center" />
+
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- SEÇİLEN MALZEME ÖZETİ -->
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="18">
+
+                    <VerticalStackLayout Spacing="14">
+
+                        <Label Text="Seçilen Malzeme Özeti"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="#0F172A" />
+
+                        <Label Text="Kullanıcının seçtiği malzemelerin tahmini maliyet etkileri."
+                               FontSize="13"
+                               TextColor="#64748B" />
+
+                        <CollectionView ItemsSource="{Binding MalzemeOzeti}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <VerticalStackLayout Padding="0,8" Spacing="6">
+
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <VerticalStackLayout>
+                                                <Label Text="{Binding Kategori}"
+                                                       FontSize="13"
+                                                       TextColor="#64748B" />
+
+                                                <Label Text="{Binding Secim}"
+                                                       FontSize="14"
+                                                       FontAttributes="Bold"
+                                                       TextColor="#0F172A"
+                                                       LineBreakMode="WordWrap" />
+                                            </VerticalStackLayout>
+
+                                            <Label Grid.Column="1"
+                                                   Text="{Binding TutarText}"
+                                                   FontSize="13"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#F97316"
+                                                   VerticalOptions="Center" />
+                                        </Grid>
+
+                                        <ProgressBar
+                                            Progress="{Binding Progress}"
+                                            ProgressColor="#F97316"
+                                            BackgroundColor="#EADDCB"
+                                            HeightRequest="7" />
+
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- AKILLI ANALİZ -->
+                <Border
+                    BackgroundColor="#FFF7ED"
+                    Stroke="#FDBA74"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="18">
+
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Akıllı Analiz"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="#9A3412" />
+
+                        <CollectionView ItemsSource="{Binding AkilliAnalizler}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="0,6" ColumnDefinitions="Auto,*">
+                                        <Label Text="•"
+                                               FontSize="18"
+                                               TextColor="#F97316" />
+
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Metin}"
+                                               FontSize="14"
+                                               TextColor="#431407"
+                                               LineBreakMode="WordWrap" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button
+                    Text="Raporu Kaydet"
+                    HeightRequest="56"
+                    CornerRadius="18"
+                    BackgroundColor="#F97316"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Clicked="RaporuKaydet_Clicked" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

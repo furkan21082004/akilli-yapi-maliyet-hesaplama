@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AkilliYapiHesaplama.Views.TemelBilgilerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title=""
+    BackgroundColor="#F7F4EF"
+    Shell.NavBarIsVisible="False"
+    NavigationPage.HasNavigationBar="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="28,28,28,20" Spacing="22">
+
+            <!-- HEADER -->
+            <Grid ColumnDefinitions="40,*" VerticalOptions="Center">
+
+                <Label Text="‹"
+                       FontSize="42"
+                       TextColor="#1B1A17"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Start">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="Geri_Clicked" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <Label Grid.Column="1"
+                       Text="Temel Bilgiler"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="#1B1A17"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Margin="-40,0,0,0" />
+            </Grid>
+
+            <!-- STEP INDICATOR -->
+            <Grid ColumnDefinitions="*,*,*,*,*,*,*"
+                  ColumnSpacing="4"
+                  Margin="0,4,0,4">
+
+                <VerticalStackLayout Grid.Column="0" Spacing="5" HorizontalOptions="Center">
+                    <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#FF8303" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                        <Label Text="1" TextColor="White" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Yapı" TextColor="#A35709" FontSize="9" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" Spacing="5" HorizontalOptions="Center">
+                    <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#FF8303" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                        <Label Text="2" TextColor="White" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Bilgi" TextColor="#FF8303" FontSize="9" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="2" Spacing="5" HorizontalOptions="Center">
+                    <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#F0E3CA" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                        <Label Text="3" TextColor="#A35709" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Özellik" TextColor="#A35709" FontSize="8" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="3" Spacing="5" HorizontalOptions="Center">
+                    <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#F0E3CA" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                        <Label Text="4" TextColor="#A35709" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Kalite" TextColor="#A35709" FontSize="9" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="4" Spacing="5" HorizontalOptions="Center">
+                    <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#F0E3CA" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                        <Label Text="5" TextColor="#A35709" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Malzeme" TextColor="#A35709" FontSize="8" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="5" Spacing="5" HorizontalOptions="Center">
+                    <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#F0E3CA" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                        <Label Text="6" TextColor="#A35709" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Sonuç" TextColor="#A35709" FontSize="9" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="6" Spacing="5" HorizontalOptions="Center">
+                    <Border WidthRequest="32" HeightRequest="32" BackgroundColor="#F0E3CA" StrokeShape="RoundRectangle 16" StrokeThickness="0">
+                        <Label Text="7" TextColor="#A35709" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Rapor" TextColor="#A35709" FontSize="9" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+            </Grid>
+
+            <!-- TURUNCU HERO CARD -->
+            <Border BackgroundColor="#FF8303"
+        StrokeThickness="0"
+        StrokeShape="RoundRectangle 28"
+        Padding="22"
+        HeightRequest="170">
+
+                <Grid ColumnDefinitions="*,145">
+                    <VerticalStackLayout Spacing="8"
+                             VerticalOptions="Center">
+
+                        <Label Text="2) Temel bilgileri girin"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#F0E3CA"
+                   LineBreakMode="WordWrap" />
+
+                        <Label Text="İnşaat alanı kat sayısına bölünerek kat başına alan hesaplanır."
+                   FontSize="13"
+                   TextColor="#FFF4E6"
+                   LineBreakMode="WordWrap" />
+
+                    </VerticalStackLayout>
+
+                    <Image Grid.Column="1"
+               Source="step2_assets/iso2.png"
+               Aspect="AspectFit"
+               HeightRequest="125"
+               WidthRequest="140"
+               HorizontalOptions="End"
+               VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <!-- FORM KARTLARI -->
+            <VerticalStackLayout Spacing="14">
+
+                <!-- İNŞAAT ALANI -->
+                <Border BackgroundColor="White" Stroke="#EFE7DA" StrokeThickness="1" StrokeShape="RoundRectangle 22" Padding="18">
+                    <Grid ColumnDefinitions="58,*" ColumnSpacing="14">
+
+                        <Border BackgroundColor="#FFF1DD" StrokeThickness="0" StrokeShape="RoundRectangle 18" WidthRequest="54" HeightRequest="54">
+                            <Image Source="step2_assets/crane.png" WidthRequest="34" HeightRequest="34" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="8">
+                            <Label Text="İnşaat Alanı" FontSize="16" FontAttributes="Bold" TextColor="#1B1A17"/>
+
+                            <Grid ColumnDefinitions="*,58">
+                                <Entry x:Name="InsaatAlaniEntry"
+                                       Placeholder="Örn: 180"
+                                       Keyboard="Numeric"
+                                       BackgroundColor="#FAF8F4"
+                                       TextColor="#1B1A17"
+                                       PlaceholderColor="#9D9488"/>
+
+                                <Border Grid.Column="1" BackgroundColor="#FAF8F4" Stroke="#E8DED0" StrokeThickness="1" StrokeShape="RoundRectangle 10">
+                                    <Label Text="m²" TextColor="#1B1A17" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                </Border>
+                            </Grid>
+                        </VerticalStackLayout>
+
+                    </Grid>
+                </Border>
+
+                <!-- ARSA ALANI -->
+                <Border BackgroundColor="White" Stroke="#EFE7DA" StrokeThickness="1" StrokeShape="RoundRectangle 22" Padding="18">
+                    <Grid ColumnDefinitions="58,*" ColumnSpacing="14">
+
+                        <Border BackgroundColor="#FFF1DD" StrokeThickness="0" StrokeShape="RoundRectangle 18" WidthRequest="54" HeightRequest="54">
+                            <Image Source="step2_assets/land.png" WidthRequest="34" HeightRequest="34" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="8">
+                            <Label Text="Arsa Alanı" FontSize="16" FontAttributes="Bold" TextColor="#1B1A17"/>
+
+                            <Grid ColumnDefinitions="*,58">
+                                <Entry x:Name="ArsaAlaniEntry"
+                                       Placeholder="Örn: 350"
+                                       Keyboard="Numeric"
+                                       BackgroundColor="#FAF8F4"
+                                       TextColor="#1B1A17"
+                                       PlaceholderColor="#9D9488"/>
+
+                                <Border Grid.Column="1" BackgroundColor="#FAF8F4" Stroke="#E8DED0" StrokeThickness="1" StrokeShape="RoundRectangle 10">
+                                    <Label Text="m²" TextColor="#1B1A17" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                </Border>
+                            </Grid>
+                        </VerticalStackLayout>
+
+                    </Grid>
+                </Border>
+
+                <!-- KAT SAYISI -->
+                <Border BackgroundColor="White" Stroke="#EFE7DA" StrokeThickness="1" StrokeShape="RoundRectangle 22" Padding="18">
+                    <Grid ColumnDefinitions="58,*" ColumnSpacing="14">
+
+                        <Border BackgroundColor="#FFF1DD" StrokeThickness="0" StrokeShape="RoundRectangle 18" WidthRequest="54" HeightRequest="54">
+                            <Image Source="step2_assets/flat.png" WidthRequest="34" HeightRequest="34" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="8">
+                            <Label Text="Kat Sayısı" FontSize="16" FontAttributes="Bold" TextColor="#1B1A17"/>
+
+                            <Grid ColumnDefinitions="50,*,50" BackgroundColor="#FAF8F4" HeightRequest="48">
+                                <Button Text="-" FontSize="20" BackgroundColor="Transparent" TextColor="#1B1A17" Clicked="KatAzalt_Clicked"/>
+
+                                <Label x:Name="KatSayisiLabel"
+                                       Grid.Column="1"
+                                       Text="2"
+                                       FontSize="17"
+                                       FontAttributes="Bold"
+                                       TextColor="#1B1A17"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+
+                                <Button Grid.Column="2" Text="+" FontSize="20" BackgroundColor="Transparent" TextColor="#1B1A17" Clicked="KatArtir_Clicked"/>
+                            </Grid>
+                        </VerticalStackLayout>
+
+                    </Grid>
+                </Border>
+
+               
+            </VerticalStackLayout>
+
+            <!-- ALT BUTONLAR -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="16" Margin="0,8,0,20">
+
+                <Button Text="Geri"
+                        HeightRequest="56"
+                        CornerRadius="16"
+                        BackgroundColor="Transparent"
+                        BorderColor="#FF8303"
+                        BorderWidth="1.5"
+                        TextColor="#FF8303"
+                        FontAttributes="Bold"
+                        Clicked="Geri_Clicked"/>
+
+                <Button Grid.Column="1"
+                        Text="Devam Et"
+                        HeightRequest="56"
+                        CornerRadius="16"
+                        BackgroundColor="#FF8303"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        Clicked="DevamEt_Clicked"/>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
