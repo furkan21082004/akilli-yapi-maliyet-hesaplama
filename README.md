@@ -1,40 +1,40 @@
-﻿# Akıllı Yapı Hesaplama
+# Akıllı Yapı Hesaplama
 
 Akıllı Yapı Hesaplama, kullanıcıların yapı türü, proje özellikleri, kalite seviyesi ve malzeme tercihlerini belirleyerek yaklaşık yapı maliyetlerini hesaplayabilmelerini sağlayan .NET MAUI tabanlı mobil uygulamadır.
 
-Uygulama; maliyet hesaplama, kalite paketleri karşılaştırma, malzeme analizi, grafiksel raporlama ve rapor kaydetme işlemlerini tek bir platform üzerinde sunmaktadır. Amaç, yapı planlama sürecinde kullanıcıya hızlı, anlaşılır ve veri odaklı maliyet öngörüleri sağlamaktır.
+Uygulama; maliyet hesaplama, kalite paketleri karşılaştırma, malzeme analizi, grafiksel raporlama ve rapor kaydetme işlemlerini tek bir platformda sunmaktadır. Amaç, yapı planlama sürecinde kullanıcıya hızlı, anlaşılır ve veri odaklı maliyet öngörüleri sağlamaktır.
 
 ---
 
-# Kullanılan Teknolojiler
+## Kullanılan Teknolojiler
 
-* .NET MAUI
-* C#
-* XAML
-* SQLite
-* LiveCharts2
-* MVVM Mimarisi
-
----
-
-# Özellikler
-
-* Yapı maliyet hesaplama
-* Yapı türüne göre maliyet analizi
-* Kalite paketi seçimi (Ekonomik, Standart, Premium)
-* Malzeme özelleştirme desteği
-* Grafik destekli maliyet raporları
-* Kalite paketleri karşılaştırması
-* Malzeme grupları analizi
-* Dayanıklılık skoru hesaplama
-* Akıllı analiz önerileri
-* Yerel rapor kaydetme sistemi
-* Kayıtlı raporları görüntüleme
-* Modern ve kullanıcı dostu mobil arayüz
+- .NET MAUI
+- C#
+- XAML
+- SQLite
+- LiveCharts2
+- MVVM Mimarisi
 
 ---
 
-# Uygulama Akışı
+## Özellikler
+
+- Yapı maliyeti hesaplama
+- Yapı türüne göre maliyet analizi
+- Kalite paketi seçimi: Ekonomik, Standart ve Premium
+- Malzeme özelleştirme desteği
+- Grafik destekli maliyet raporları
+- Kalite paketleri karşılaştırması
+- Malzeme grupları analizi
+- Dayanıklılık skoru hesaplama
+- Akıllı analiz önerileri
+- Yerel rapor kaydetme sistemi
+- Kayıtlı raporları görüntüleme
+- Modern ve kullanıcı dostu mobil arayüz
+
+---
+
+## Uygulama Akışı
 
 1. Yeni hesaplama oluşturulur.
 2. Yapı türü seçilir.
@@ -45,185 +45,173 @@ Uygulama; maliyet hesaplama, kalite paketleri karşılaştırma, malzeme analizi
 7. Sonuç ekranı oluşturulur.
 8. Grafiksel analizler hazırlanır.
 9. Rapor kaydedilir.
-10. Daha sonra kayıtlı raporlar ekranından görüntülenebilir.
+10. Kayıtlı raporlar daha sonra yeniden görüntülenebilir.
 
 ---
 
-# Ekran Görüntüleri
+## Ekran Görüntüleri
 
-## Splash Screen
+### Splash Screen
 
 Uygulama açıldığında kullanıcıyı karşılayan başlangıç ekranıdır. Uygulamanın görsel kimliği bu ekranda sunulmaktadır.
 
-![Splash Screen](AkilliYapiHesaplama/screenshots/01_splash.png)
+<img src="AkilliYapiHesaplama/screenshots/01_splash.png" alt="Splash Screen" width="220">
 
 ---
 
-## Ana Sayfa
+### Ana Sayfa
 
-Yeni hesaplama oluşturma, kayıtlı raporlara erişim ve ayarlar ekranına geçiş işlemleri bu sayfadan yapılmaktadır.
+Yeni hesaplama oluşturma, kayıtlı raporlara erişme ve ayarlar ekranına geçme işlemleri bu sayfadan yapılmaktadır.
 
-![Ana Sayfa](AkilliYapiHesaplama/screenshots/02_home.png)
-
----
-
-## Yeni Hesaplama
+### Yeni Hesaplama
 
 Maliyet hesaplama sürecinin başlangıç ekranıdır.
 
-![Yeni Hesaplama](AkilliYapiHesaplama/screenshots/03_yeni_hesaplama.png)
+<p>
+  <img src="AkilliYapiHesaplama/screenshots/02_home.png" alt="Ana Sayfa" width="30%">
+  <img src="AkilliYapiHesaplama/screenshots/03_yeni_hesaplama.png" alt="Yeni Hesaplama" width="30%">
+</p>
 
 ---
 
-## Yapı Özellikleri
+### Yapı Özellikleri
 
-Yapı türü seçimi bu ekranda gerçekleştirilmektedir.
+Hesaplama yapılacak yapı türü bu ekranda seçilmektedir.
 
-![Yapı Özellikleri](AkilliYapiHesaplama/screenshots/04_yapi_ozellikleri.png)
+### Temel Bilgiler
+
+Yapının temel özellikleri ve proje verileri bu ekranda girilmektedir.
+
+<p>
+  <img src="AkilliYapiHesaplama/screenshots/04_yapi_ozellikleri.png" alt="Yapı Özellikleri" width="30%">
+  <img src="AkilliYapiHesaplama/screenshots/05_temel_bilgiler.png" alt="Temel Bilgiler" width="30%">
+</p>
 
 ---
 
-## Temel Bilgiler
-
-Yapının temel özellikleri ve proje verileri girilmektedir.
-
-![Temel Bilgiler](AkilliYapiHesaplama/screenshots/05_temel_bilgiler.png)
-
----
-
-## Kalite Seçimi
+### Kalite Seçimi
 
 Ekonomik, Standart veya Premium kalite paketlerinden biri seçilmektedir.
 
-![Kalite Seçimi](AkilliYapiHesaplama/screenshots/06_kalite_secimi.png)
-
----
-
-## Malzeme Özelleştirme
+### Malzeme Özelleştirme
 
 Kalite seviyesine uygun malzeme seçenekleri sunulmakta ve kullanıcı tarafından özelleştirilebilmektedir.
 
-![Malzeme Özelleştirme](AkilliYapiHesaplama/screenshots/07_malzeme_ozellestirme.png)
+<p>
+  <img src="AkilliYapiHesaplama/screenshots/06_kalite_secimi.png" alt="Kalite Seçimi" width="30%">
+  <img src="AkilliYapiHesaplama/screenshots/07_malzeme_ozellestirme.png" alt="Malzeme Özelleştirme" width="30%">
+</p>
 
 ---
 
-## Sonuç Özeti
+### Sonuç Özeti
 
 Tüm veriler değerlendirilerek tahmini toplam yapı maliyeti hesaplanmaktadır.
 
-![Sonuç Özeti](AkilliYapiHesaplama/screenshots/08_1_sonuc_ozeti.png)
-
----
-
-## Ek Maliyet Analizi
+### Ek Maliyet Analizi
 
 Seçilen malzemelerin toplam maliyet üzerindeki etkisi gösterilmektedir.
 
-![Ek Maliyet Analizi](AkilliYapiHesaplama/screenshots/08_2_ek_maliyet_analizi.png)
+<p>
+  <img src="AkilliYapiHesaplama/screenshots/08_1_sonuc_ozeti.png" alt="Sonuç Özeti" width="30%">
+  <img src="AkilliYapiHesaplama/screenshots/08_2_ek_maliyet_analizi.png" alt="Ek Maliyet Analizi" width="30%">
+</p>
 
 ---
 
-## Yapı Maliyet Analizi
+### Yapı Maliyet Analizi
 
-Yapıya ait genel maliyet raporu ve değerlendirme ekranıdır.
+Yapıya ait genel maliyet raporu ve değerlendirmeler sunulmaktadır.
 
-![Yapı Maliyet Analizi](AkilliYapiHesaplama/screenshots/09_yapi_maliyet_analizi.png)
+### Maliyet Dağılımı Grafiği
+
+Toplam maliyet kalemlerinin dağılımı grafiksel olarak gösterilmektedir.
+
+<p>
+  <img src="AkilliYapiHesaplama/screenshots/09_yapi_maliyet_analizi.png" alt="Yapı Maliyet Analizi" width="30%">
+  <img src="AkilliYapiHesaplama/screenshots/10_maliyet_dagilimi_grafigi.png" alt="Maliyet Dağılımı Grafiği" width="30%">
+</p>
 
 ---
 
-## Maliyet Dağılımı Grafiği
-
-Toplam maliyet kalemlerinin dağılımı grafiksel olarak sunulmaktadır.
-
-![Maliyet Dağılımı Grafiği](AkilliYapiHesaplama/screenshots/10_maliyet_dagilimi_grafigi.png)
-
----
-
-## Kalite Paketleri Karşılaştırması
+### Kalite Paketleri Karşılaştırması
 
 Farklı kalite seviyelerinin maliyet üzerindeki etkileri karşılaştırılmaktadır.
 
-![Kalite Paketleri Karşılaştırması](AkilliYapiHesaplama/screenshots/11_kalite_paketleri_karsilastirmasi.png)
-
----
-
-## Malzeme Grupları Analizi
+### Malzeme Grupları Analizi
 
 Malzeme gruplarının toplam bütçe üzerindeki etkileri analiz edilmektedir.
 
-![Malzeme Grupları Analizi](AkilliYapiHesaplama/screenshots/12_malzeme_gruplari_analizi.png)
+<p>
+  <img src="AkilliYapiHesaplama/screenshots/11_kalite_paketleri_karsilastirmasi.png" alt="Kalite Paketleri Karşılaştırması" width="30%">
+  <img src="AkilliYapiHesaplama/screenshots/12_malzeme_gruplari_analizi.png" alt="Malzeme Grupları Analizi" width="30%">
+</p>
 
 ---
 
-## Akıllı Analiz ve Rapor Kaydetme
+### Akıllı Analiz ve Rapor Kaydetme
 
-Sistem tarafından üretilen değerlendirmeler ve rapor kaydetme işlemi bu bölümde gerçekleştirilmektedir.
+Sistem tarafından üretilen değerlendirmeler görüntülenmekte ve rapor kaydetme işlemi gerçekleştirilmektedir.
 
-![Akıllı Analiz](AkilliYapiHesaplama/screenshots/13_akilli_analiz_ve_rapor_kaydetme.png)
-
----
-
-## Rapor Kaydedildi
+### Rapor Kaydedildi
 
 Raporun başarıyla kaydedildiğini gösteren bilgilendirme ekranıdır.
 
-![Rapor Kaydedildi](AkilliYapiHesaplama/screenshots/14_rapor_kaydedildi.png)
+<p>
+  <img src="AkilliYapiHesaplama/screenshots/13_akilli_analiz_ve_rapor_kaydetme.png" alt="Akıllı Analiz ve Rapor Kaydetme" width="30%">
+  <img src="AkilliYapiHesaplama/screenshots/14_rapor_kaydedildi.png" alt="Rapor Kaydedildi" width="30%">
+</p>
 
 ---
 
-## Kayıtlı Raporlar
+### Kayıtlı Raporlar
 
-Daha önce oluşturulmuş raporların görüntülendiği bölümdür.
+Daha önce oluşturulan raporların görüntülendiği bölümdür. Kaydedilen raporlar kartlar hâlinde listelenmekte ve seçilen rapor yeniden açılabilmektedir.
 
-![Kayıtlı Raporlar](AkilliYapiHesaplama/screenshots/15_kayitli_raporlar.png)
-
----
-
-## Ayarlar
+### Ayarlar
 
 Uygulama bilgileri, sürüm detayları ve genel kullanım açıklamaları bu ekranda yer almaktadır.
 
-![Ayarlar](AkilliYapiHesaplama/screenshots/16_ayarlar.png)
+<p>
+  <img src="AkilliYapiHesaplama/screenshots/15_kayitli_raporlar.png" alt="Kayıtlı Raporlar" width="30%">
+  <img src="AkilliYapiHesaplama/screenshots/16_ayarlar.png" alt="Ayarlar" width="30%">
+</p>
 
 ---
 
-# Kurulum
+## Kurulum
 
-Projeyi yerel ortamda çalıştırmak için aşağıdaki adımlar izlenebilir:
+Projeyi bilgisayarınıza klonlayın:
 
 ```bash
 git clone https://github.com/furkan21082004/akilli-yapi-maliyet-hesaplama.git
-```
-
-```bash
 cd akilli-yapi-maliyet-hesaplama
 ```
 
-Visual Studio 2022 veya daha güncel bir sürüm ile proje açılarak Android hedef platformunda çalıştırılabilir.
+Çözüm dosyasını Visual Studio 2022 veya daha güncel bir sürümle açarak Android hedef platformunda çalıştırabilirsiniz.
 
-Gereksinimler:
+### Gereksinimler
 
-* .NET 8 SDK
-* Visual Studio 2022
-* .NET MAUI Workload
-* Android Emulator veya fiziksel Android cihaz
+- .NET 8 SDK
+- Visual Studio 2022
+- .NET MAUI Workload
+- Android Emulator veya fiziksel Android cihaz
 
 ---
 
-# Proje Yapısı
+## Proje Yapısı
 
 ```text
-akilli-yapi-maliyet-hesaplama
-│
+akilli-yapi-maliyet-hesaplama/
 ├── README.md
-│
-└── AkilliYapiHesaplama
-    │
-    ├── Models
-    ├── Services
-    ├── Views
-    ├── Resources
-    ├── screenshots
+├── .gitignore
+├── AkilliYapiHesaplama.sln
+└── AkilliYapiHesaplama/
+    ├── Models/
+    ├── Services/
+    ├── Views/
+    ├── Resources/
+    ├── screenshots/
     ├── App.xaml
     ├── MauiProgram.cs
     └── AkilliYapiHesaplama.csproj
@@ -231,21 +219,18 @@ akilli-yapi-maliyet-hesaplama
 
 ---
 
-# Geliştirici Bilgileri
+## Geliştirici Bilgileri
 
-Muhammet Ali Furkan Karamert
+**Muhammet Ali Furkan Karamert**
 
-Mersin Üniversitesi
-
+Mersin Üniversitesi  
 Bilişim Sistemleri ve Teknolojileri
 
-GitHub:
-
-https://github.com/furkan21082004
+GitHub: [github.com/furkan21082004](https://github.com/furkan21082004)
 
 ---
 
-# Lisans
+## Lisans
 
 Bu proje eğitim ve akademik amaçlarla geliştirilmiştir.
 
